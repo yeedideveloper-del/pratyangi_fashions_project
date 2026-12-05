@@ -1,0 +1,4 @@
+<?php
+declare(strict_types=1);
+// SF22 "Loved by our Customers": real reviews only. None stored yet, so one honest empty-state card (no stars, no names, no quotes) that sends the buyer to their orders.
+?><section class="YnyroG_reviewsSection" id="reviews"><div class="YnyroG_sectionHeading"><h2>Loved by our Customers</h2></div><div class="pf_reviewEmpty"><span class="pf_reviewEmptyIcon"><?= \Pratyangi\Views\Icons::svg('star', 28, 1.6) ?></span><p class="pf_reviewEmptyTitle">Be the first to share your review</p><p class="pf_reviewEmptySub">Bought from us? Tell others how you liked it.</p><a class="pf_reviewEmptyBtn" href="/account/orders">Write a review</a></div></section>

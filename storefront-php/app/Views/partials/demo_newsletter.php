@@ -1,0 +1,4 @@
+<?php
+declare(strict_types=1);
+// UI8-D: ported from the Node landing (apps/web/out/index.html), DEMO_UI only (home.php checks). Made-up content; buttons only toast.
+?><div><?php /* site.js fades #newsletter's parent: this wrapper (as in Node), never <main> */ ?><section class="YnyroG_newsletter" id="newsletter"><div class="YnyroG_newsletterContent"><h2>Step into the <strong>PRATYANGI FASHIONS</strong> circle <span class="pf_dPill">Preview</span></h2><div class="YnyroG_newsletterForm"><label class="YnyroG_srOnly" for="newsletter-email">Your email address</label><input id="newsletter-email" type="email" required="" placeholder="Enter your Email address" value=""/><button type="button" data-demo-toast="Preview only: not live yet.">Subscribe</button></div><p class="YnyroG_newsletterNote" aria-live="polite">Get exclusive offers, new arrivals and styling tips delivered to you every week.</p></div></section></div>

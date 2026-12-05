@@ -1,0 +1,31 @@
+<?php
+declare(strict_types=1);
+
+use Pratyangi\Views\Icons;
+
+/** @var \Pratyangi\Web\HeaderAccount|null $account */
+$account = $account ?? null;
+// P4: About us, built from live-figma-screens/About us.png. Every text is copied word for word from that PNG (CEO approved); pictures are cropped from it.
+// Left out on purpose: the journal's "Read story" links and "Explore All Stories" (there are no story pages yet).
+$values = [
+    ['award', 'Quality with care', 'We pay attention to product selection, presentation and the details that help customers make informed choices.'],
+    ['book-open', 'Honest information', 'We aim to describe products clearly, including relevant fabric, colour, design and care details wherever available.'],
+    ['users', 'A customer-first experience', 'From browsing to after-sales assistance, we want each interaction to feel clear, helpful and respectful.'],
+    ['shirt', 'Tradition and contemporary style', 'Indian textiles, colours and craftsmanship inspire us, alongside changing tastes and modern ways of dressing.'],
+    ['handshake', 'Responsible relationships', 'We value professional, respectful relationships with customers, suppliers and the people involved in bringing fashion products to market.'],
+    ['lightbulb', 'Inspired by Craftsmanship', 'We celebrate the skill, creativity and dedication behind Indian textiles, and work to bring that craft to more people through thoughtful design and curation.'],
+    ['heart', 'Our Promise to Customers', 'We want you to shop with confidence. That means making product information easy to understand, communicating clearly and continuing to improve the experience we offer. Your feedback helps us see what is working and where we can do better.'],
+];
+$journal = [
+    ['about-journal-1', 'Style Guide', 'Nov 2, 2026', 'How to Style a Silk Saree for Weddings &amp; Festive Occasions', 'Discover how to pair silk sarees with statement jewellery, elegant blouses, and traditional accessories.'],
+    ['about-journal-2', 'Saree Heritage', 'Jan 1, 2027', 'The Beauty of Kanchipuram: A Tradition Woven in Silk', 'Discover the rich heritage, intricate craftsmanship, and timeless elegance of Kanchipuram sarees.'],
+    ['about-journal-3', 'Fashion Trends', 'Jan 10, 2027', 'Traditional Meets Modern: Trends Every Woman will Love', 'Discover traditional sarees styled with modern silhouettes, contemporary blouses, and statement accessories.'],
+];
+?><main class="pf_about"><?php require __DIR__ . '/partials/header.php'; ?>
+<section class="pf_abHero"><div class="pf_abHeroText"><p class="pf_abEyebrow">ABOUT PRATYANGI FASHIONS</p><h1>Tradition Woven<br/>for the Modern You</h1><p>More than fashion, we believe in building meaningful connections through quality, craftsmanship, trust, and relationships that last.</p></div><img class="pf_abHeroImg" src="/assets/images/about/about-hero.webp" srcset="/assets/images/about/about-hero-1080.webp 1080w, /assets/images/about/about-hero.webp 1360w" sizes="(max-width: 768px) 100vw, 680px" alt="Woman in a red and gold silk saree" width="680" height="560" fetchpriority="high"/></section>
+<section class="pf_abWrap pf_abWho"><h2>Who We Are</h2><p>Pratyangi Fashions brings together the beauty of Indian fashion inspiration and the ease of modern shopping. We aim to offer thoughtfully presented fashion products with a focus on design, quality, clear product information and a dependable customer experience.</p><p>Inspired by India’s rich textile and style traditions, we believe fashion can feel both rooted and contemporary. Our goal is to make discovering and choosing fashion simple, enjoyable and reassuring for every customer.</p><span class="pf_abRule" aria-hidden="true"></span></section>
+<section class="pf_abWrap pf_abStory"><div><h2>Our Story</h2><p>Pratyangi Fashions began with a simple idea: bring traditional inspiration and contemporary style together in one welcoming fashion destination. The diversity of Indian fabrics, colours, patterns and craftsmanship continues to inspire our approach, while the needs of today’s customers shape how we present products and serve them online.</p><p>As the brand develops, we are focused on building a shopping experience that values thoughtful design, useful information and customer convenience.</p><span class="pf_abRule" aria-hidden="true"></span></div><img src="/assets/images/about/about-story.webp" alt="Woman in a purple silk saree at a desk with a sketch, and a woman in a pink silk saree" width="605" height="465" loading="lazy"/></section>
+<section class="pf_abBand"><div class="pf_abWrap pf_abCards"><div><h2>Our Vision</h2><p>To grow into a recognised and trusted fashion brand known for elegance, quality and customer confidence—bringing the inspiration of Indian fashion into the rhythm of modern life.</p></div><div><h2>Our Mission</h2><p>To make fashion discovery more convenient and dependable by presenting carefully selected products with clear details, considered design and attentive customer support. We aim to keep improving the way customers explore, choose and shop with us.</p></div></div></section>
+<section class="pf_abWrap pf_abMatters"><div><h2>What Matters to Us</h2><span class="pf_abRule pf_abRuleShort" aria-hidden="true"></span><ul><?php foreach ($values as [$icon, $title, $text]) { ?><li><?= Icons::svg($icon, 36, 1.4) ?><div><h3><?= $title ?></h3><p><?= $text ?></p></div></li><?php } ?></ul></div><img src="/assets/images/about/about-matters.webp" alt="Woman in a pink silk saree" width="524" height="851" loading="lazy"/></section>
+<section class="pf_abWrap pf_abJournal"><h2>The Pratyangi Journal</h2><span class="pf_abRule pf_abRuleShort" aria-hidden="true"></span><p>A celebration of Indian textiles, timeless traditions, and modern expressions of saree fashion. Explore stories that inspire you to embrace your style.</p><ul><?php foreach ($journal as [$img, $tag, $date, $title, $text]) { ?><li><img src="/assets/images/about/<?= $img ?>.webp" alt="" width="409" height="463" loading="lazy"/><div><p class="pf_abMeta"><span><?= $tag ?></span><time><?= $date ?></time></p><h3><?= $title ?></h3><p><?= $text ?></p></div></li><?php } ?></ul></section>
+<?php require __DIR__ . '/partials/footer.php'; ?></main>

@@ -1,0 +1,89 @@
+# Apache: send every request that is not an existing file to index.php (the only entry point).
+Options -Indexes
+ErrorDocument 403 /errors/403.html
+ErrorDocument 404 /errors/404.html
+ErrorDocument 500 /errors/500.html
+ErrorDocument 503 /errors/503.html
+DirectoryIndex index.php
+
+# ===== SF4b BEGIN: Razorpay webhook skips Directory Privacy (staging password) =====
+# ONLY "POST /api/v1/payments/razorpay/webhook" is let in without the password (Razorpay cannot log in); the app checks its HMAC signature.
+# Every other URL and method still needs the Directory Privacy user. After any Directory Privacy re-save in cPanel, check this block is still here.
+# REDIRECT_ variant: the rewrite to index.php is an internal redirect, where Apache renames the variable.
+<IfModule mod_setenvif.c>
+    SetEnvIf Request_URI "^/api/v1/payments/razorpay/webhook$" PF_RZP_WEBHOOK=1
+    SetEnvIf Request_Method "!^POST$" !PF_RZP_WEBHOOK
+</IfModule>
+<IfModule mod_authz_core.c>
+    <RequireAny>
+        Require env PF_RZP_WEBHOOK
+        Require env REDIRECT_PF_RZP_WEBHOOK
+        Require valid-user
+    </RequireAny>
+</IfModule>
+# ===== SF4b END =====
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # ACME / AutoSSL domain checks: /.well-known/ is never redirected (www, https) or denied as a dotfile
+    RewriteRule ^\.well-known/ - [L]
+
+    # www.<host> -> <host>, one 301, https, path and query kept (the query string is appended by Apache). Needs no special case for /errors or Directory Privacy.
+    RewriteCond %{HTTP_HOST} ^www\.(.+?)(:\d+)?$ [NC]
+    RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L,NE]
+
+    # always https (on the live server; localhost stays plain http for local runs)
+    RewriteCond %{HTTPS} off
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:|$)
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+    # never serve dotfiles (.htaccess, .env, .git ...)
+    RewriteRule (^|/)\. - [F,L]
+
+    # hand the Authorization header and the raw body to PHP
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+<IfModule mod_authz_core.c>
+    <FilesMatch "^\.">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+# styles and scripts are linked as name?v=<version> (View::asset): kept a year; without ?v= they are re-checked every visit (a stale site.css next to a new cookies.js left the cookie bar unstyled on a phone); pictures and fonts may be kept for a day
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js)$">
+        Header set Cache-Control "no-cache"
+        Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{QUERY_STRING} =~ /(^|&)v=/"
+    </FilesMatch>
+    <FilesMatch "\.(svg|png|jpe?g|webp|woff2?)$">
+        Header set Cache-Control "public, max-age=86400"
+    </FilesMatch>
+    # p21b: hero pictures are linked as name?v=<hash> (View::asset), so a swapped file gets a new URL: kept a year
+    <If "%{REQUEST_URI} =~ m#^/assets/hero/#">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </If>
+    # p29: a JSON 401 from /api/ is for the page's own script to show: never a browser sign-in box (Apache adds a Basic challenge to any 401 on a site behind Directory Privacy)
+    <If "%{REQUEST_URI} =~ m#^/api/#">
+        Header always unset WWW-Authenticate
+    </If>
+    # self-hosted fonts never change in place (a new font = a new file name): kept a year
+    <If "%{REQUEST_URI} =~ m#^/assets/fonts/#">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </If>
+</IfModule>
+# FIX2: gzip text answers (pages, JSON, CSS, JS, SVG); pictures and woff2 are already compressed
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript text/javascript application/json image/svg+xml application/xml
+    <IfModule mod_headers.c>
+        Header append Vary Accept-Encoding
+    </IfModule>
+</IfModule>
+# shared hosts may not know .woff2; the preload (type="font/woff2") needs the right Content-Type
+AddType font/woff2 .woff2

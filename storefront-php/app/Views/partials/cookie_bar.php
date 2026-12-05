@@ -1,0 +1,11 @@
+<?php
+declare(strict_types=1);
+
+// The cookie notice, on every page (public/assets/cookies.js shows it on the first visit and from the footer's "Cookie settings"). Hidden until the script decides;
+// without the script no choice is asked for and nothing optional loads.
+// v54d: COOKIE_OPTIONAL = false while the site sets only essential cookies: one "OK", no Reject / Manage / Analytics / Marketing.
+// Switch it to true the day an optional script (analytics, pixel) is added through PratyangiConsent.loadScript: Accept all / Reject optional / Manage come back.
+$cookieOptional = false; // COOKIE_OPTIONAL
+if (!$cookieOptional) {
+?><div class="pf_cookie" data-pf="cookie-bar" data-optional="0" role="region" aria-label="Cookie notice" hidden><div class="pf_cookieMain"><p class="pf_cookieText">We use only essential cookies. <a href="/cookie-policy">Cookie policy</a></p><div class="pf_cookieActions"><button type="button" class="pf_cookieBtn" data-pf="cookie-accept">OK</button></div></div></div>
+<?php return; } ?><div class="pf_cookie" data-pf="cookie-bar" data-optional="1" role="region" aria-label="Cookie notice" hidden><div class="pf_cookieMain"><p class="pf_cookieText">We use essential cookies, and optional ones only if you allow them. <a href="/cookie-policy">Cookie policy</a></p><div class="pf_cookieActions"><button type="button" class="pf_cookieBtn" data-pf="cookie-accept">Accept all</button><button type="button" class="pf_cookieBtn" data-pf="cookie-reject">Reject optional</button><button type="button" class="pf_cookieBtn pf_cookieGhost" data-pf="cookie-manage" aria-expanded="false" aria-controls="pf-cookie-panel">Manage</button></div></div><div class="pf_cookiePanel" id="pf-cookie-panel" data-pf="cookie-panel" hidden><label class="pf_cookieRow"><input type="checkbox" checked disabled/><span><strong>Necessary</strong><small>Sign-in, your bag and this choice. Always on.</small></span></label><label class="pf_cookieRow"><input type="checkbox" data-pf="cookie-analytics"/><span><strong>Analytics</strong><small>Helps us see which pages work.</small></span></label><label class="pf_cookieRow"><input type="checkbox" data-pf="cookie-marketing"/><span><strong>Marketing</strong><small>Measures our adverts.</small></span></label><button type="button" class="pf_cookieBtn" data-pf="cookie-save">Save choices</button></div></div>

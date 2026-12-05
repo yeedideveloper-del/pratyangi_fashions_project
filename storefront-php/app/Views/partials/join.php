@@ -1,0 +1,9 @@
+<?php
+declare(strict_types=1);
+// SF24 "JOIN OUR WORLD" (Figma 1:12884): 5 outlined social buttons (SHOP_SOCIAL_* / SOCIAL_*, else the network's home page), the WhatsApp bar, the story strip, the arch photo.
+use Pratyangi\Views\ShopInfo;
+use Pratyangi\Views\View;
+
+$soc = ShopInfo::social();
+$wa = ShopInfo::whatsappLink() !== '' ? ShopInfo::whatsappLink() : 'https://wa.me/919989233328';
+?><section class="pf24_join" id="join" aria-labelledby="join-heading"><img class="pf24_joinBg" alt="Woman in an embroidered sheer saree in a stone arch, looking over her shoulder" loading="lazy" decoding="async" width="1440" height="1054" src="/assets/figma/join-arch.webp"/><div class="pf24_joinCopy"><p class="pf24_eyebrow">JOIN OUR WORLD <span aria-hidden="true"></span></p><h2 id="join-heading">Where Tradition Meets <em>Tomorrow</em></h2><p class="pf24_joinLead">Follow us for new collections, styling inspiration, behind-the-scenes moments, product videos and exclusive updates.</p><div class="pf24_socBtns" aria-label="Social platforms"><?php foreach (pf24_networks() as [$net, $label]) { ?><<?= isset($soc[$net]) ? 'a' : 'span' ?> class="pf24_socBtn" data-net="<?= $net ?>"<?= isset($soc[$net]) ? ' href="' . View::e($soc[$net]) . '" target="_blank" rel="noopener noreferrer"' : ' aria-disabled="true"' ?>><span><img alt="" aria-hidden="true" width="24" height="24" src="/assets/figma/icons/join-<?= $net ?>.svg"/><?= $label ?></span><img alt="" aria-hidden="true" width="20" height="20" src="/assets/figma/icons/join-chevron.svg"/></<?= isset($soc[$net]) ? 'a' : 'span' ?>><?php } ?></div><a class="pf24_waBar" href="<?= View::e($wa) ?>" target="_blank" rel="noopener noreferrer"><img alt="" aria-hidden="true" width="24" height="24" src="/assets/figma/icons/join-whatsapp.svg"/>Chat on Whatsapp</a><div class="pf24_story"><p>BE A PART OF OUR STORY</p><ul><li>FASHION<br/>INSPIRATION</li><li>REAL<br/>STORIES</li><li>A STRONGER<br/>COMMUNITY</li></ul></div></div></section>

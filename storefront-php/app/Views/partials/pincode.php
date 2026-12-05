@@ -1,0 +1,9 @@
+<?php
+declare(strict_types=1);
+
+// DL1 / p12 / p24 / v54: "Delivers to <pin>, <city> · by <date> · ₹<charge>" + Change (product page, bag, checkout). public/assets/pincode.js picks the pin
+// (signed in = the default address, guest = the last one typed, kept in the browser), asks GET /api/v1/pincode/<pin> (Shiprocket zone/days, else the
+// zone map) and works out the charge with the zone rates it returns (same sum as Shipping\Zones::chargePaise). data-goods / data-qty: what the charge is for
+// (the product page: this saree; the bag and checkout: bag-page.js keeps them current). Never calls any outside map service.
+/** @var int|null $pfPinGoods @var string|null $pfPinFixed the review page: the chosen address's pincode (no Change there) @var bool|null $pfPinQuiet checkout: hidden, the Delivery Options card shows the answer */
+?><div class="pf_pin" data-pf="pincode"<?= ($pfPinQuiet ?? false) ? ' hidden' : '' ?> data-goods="<?= (int) ($pfPinGoods ?? 0) ?>" data-qty="1"<?= \Pratyangi\Views\ShopInfo::pincodeCheck() ? ' data-courier="1"' : '' ?><?= isset($pfPinFixed) && preg_match('/^[1-9]\d{5}$/D', (string) $pfPinFixed) === 1 ? ' data-pin="' . $pfPinFixed . '"' : '' ?>><p class="pf_pinLine" data-pf="pin-line" role="status"><span class="pf_pinIcon"><?= \Pratyangi\Views\Icons::svg('truck', 20) ?></span><span data-pf="pin-text">Enter pincode for delivery date &amp; charge</span> <button type="button" class="pf_pinChange" data-pf="pin-change" hidden>Change</button></p><form novalidate data-pf="pin-form"><label class="pf_visuallyHidden" for="pf-pin">Delivery pincode</label><input id="pf-pin" name="pincode" inputmode="numeric" autocomplete="postal-code" maxlength="6" pattern="[1-9][0-9]{5}" placeholder="Enter pincode"/><button type="submit">Check</button><p class="pf_pinErr" data-pf="pincode-error" role="alert" hidden></p></form></div>

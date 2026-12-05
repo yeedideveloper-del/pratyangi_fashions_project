@@ -1,0 +1,7 @@
+{
+  "products": [
+    {"sku": "NOTAX-1", "name": "No tax rate", "category": "Sarees", "fabric": null, "pattern_name": null, "design_model": null, "color": null, "size": null, "mrp": "1000.00", "retail_price": "900.00", "offer_price": null, "tax_rate": null, "image_path": null},
+    {"sku": "TAX-1", "name": "Taxed", "category": "Sarees", "fabric": null, "pattern_name": null, "design_model": null, "color": null, "size": null, "mrp": "1000.00", "retail_price": "999.99", "offer_price": null, "tax_rate": "5.00", "image_path": null}
+  ],
+  "stock": {"NOTAX-1": 5, "TAX-1": 5}
+}

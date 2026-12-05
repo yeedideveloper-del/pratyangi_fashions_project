@@ -1,0 +1,10 @@
+<?php
+declare(strict_types=1);
+
+use Pratyangi\Web\HeaderAccount;
+use Pratyangi\Views\View;
+
+/** @var HeaderAccount $account */
+// FIX1: Account > Privacy. Download my data (GET /api/v1/account/export, a JSON file) and Delete my account (a code to the account's email; account.js).
+?><div class="P71-SG_panel pf_acct" data-pf="privacy-panel"><div class="P71-SG_panelHead"><h2>Download my data</h2></div><div class="pf_acct_row"><p class="pf_acct_result">One file (JSON) with your profile, saved addresses, offer choices, the Terms and Privacy versions you accepted, and your orders.</p><a class="pf_acct_btn" href="/api/v1/account/export" download="pratyangi-my-data.json" data-pf="privacy-export">Download my data</a></div></div><div class="P71-SG_panel pf_acct" data-pf="delete-panel"><div class="P71-SG_panelHead"><h2>Delete my account</h2></div><div class="pf_acct_row"><p class="pf_acct_result">This deletes your profile, saved addresses, sign-in methods and offer choices, and signs you out everywhere. Your past orders are kept because tax law requires it, with your name, phone number and street address removed. This cannot be undone.</p><?php $byMobile = $account->email === '' && ($mobile ?? '') !== '' && ($mobileVerified ?? false) && ($smsEnabled ?? false); // FIX2: no email = the code goes by SMS to the account mobile
+if ($account->email !== '' || $byMobile) { ?><button type="button" class="pf_acct_btn" data-pf="delete-send"><?= $byMobile ? 'Text me a code' : 'Email me a code' ?></button><form class="pf_acct_form" novalidate hidden data-pf="delete-form"><label for="pf-delete-code">Code sent to <?= View::e($byMobile ? $mobile : $account->email) ?></label><input id="pf-delete-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" data-pf="delete-code"/><button type="submit" class="pf_acct_btn">Delete my account</button></form><?php } else { ?><p class="pf_acct_result" data-pf="delete-manual"><a href="mailto:grievance@pratyangi.com?subject=Delete%20my%20account">Email grievance@pratyangi.com to delete</a></p><?php } ?><p class="pf_acct_result" role="status" data-pf="delete-result" hidden></p></div></div>

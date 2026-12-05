@@ -1,0 +1,4 @@
+<?php
+declare(strict_types=1);
+// p23e newsletter band: email + Subscribe, posted by site.js to /api/v1/newsletter/subscribe (table newsletter_subscribers; nothing is mailed from it yet). "website" is the honeypot.
+?><div><section class="YnyroG_newsletter" id="newsletter"><div class="YnyroG_newsletterContent"><h2>Step into the <strong>PRATYANGI FASHIONS</strong> circle</h2><form class="YnyroG_newsletterForm pf_newsForm" data-pf="newsletter" novalidate><label class="pf_newsLabel" for="pf-nl-email">Email address</label><input id="pf-nl-email" class="pf_newsInput" type="email" name="email" placeholder="Enter your email address" autocomplete="email" maxlength="254" required><input class="pf_hpField" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit" class="pf_offerBtn pf_newsBtn">Subscribe</button><p class="pf_newsMsg" role="status" aria-live="polite"></p></form></div></section></div>
