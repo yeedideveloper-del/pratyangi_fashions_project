@@ -28,3 +28,5 @@ error_log
 *.sql.zip
 **/.tmp/
 **/.claude/snapshots/
+# business documents stay local
+storefront-php/docs/*.pdf
